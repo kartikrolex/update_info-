@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Breaking News: Do you know what is more precious than diamond?</title>
+    <style>
+        :root{
+            --bg:#f5faff;
+            --headline-black:#111;
+            --headline-red:#d12b2b;
+            --button-bg:#0044cc;
+            --name-color:#ff3399;
+            --greet-color:#ff6600;
+        }
+        html,body{height:100%;margin:0}
+        body{
+            background:var(--bg);
+            font-family: Arial, Helvetica, sans-serif;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:24px;
+            box-sizing:border-box;
+        }
+        .card{
+            max-width:620px;
+            width:100%;
+            text-align:center;
+            padding:28px;
+            border-radius:14px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            background: white;
+        }
+        h1{
+            margin:0 0 18px 0;
+            font-size:22px;
+            line-height:1.4;
+            color:var(--headline-black);
+            font-weight:700;
+        }
+        h1 .red{ color: var(--headline-red); }
+        button{
+            background:var(--button-bg);
+            color:#fff;
+            border:0;
+            padding:12px 22px;
+            font-size:16px;
+            border-radius:10px;
+            cursor:pointer;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+        }
+        button:active{ transform: translateY(1px); }
+        #name, #greeting{
+            opacity:0;
+            transform: translateY(10px) scale(0.96);
+            transition: all 700ms cubic-bezier(.2,.9,.2,1);
+            will-change: opacity, transform;
+            margin:12px 0 0 0;
+        }
+        #name.show, #greeting.show{
+            opacity:1;
+            transform: translateY(0) scale(1);
+        }
+        #name{ font-size:34px; color:var(--name-color); font-weight:700; }
+        #greeting{ font-size:18px; color:var(--greet-color); font-weight:600; }
+        @media (max-width:420px){
+            .card{ padding:18px }
+            h1{ font-size:18px }
+            #name{ font-size:28px }
+        }
+    </style>
+</head>
+<body>
+    <div class="card" role="main" aria-labelledby="headline">
+        <h1 id="headline">Do you know <span class="red">what is more precious than diamond?</span></h1>
+        <button id="revealBtn" aria-controls="name">Click to Find Out</button>
+
+        <div id="name" aria-live="polite">Monisha</div>
+        <div id="greeting" aria-live="polite">Happy Raksha Bandhan</div>
+    </div>
+
+    <script>
+        (function(){
+            var btn = document.getElementById('revealBtn');
+            var nameEl = document.getElementById('name');
+            var greetEl = document.getElementById('greeting');
+            var clicked = false;
+
+            btn.addEventListener('click', function(){
+                if(clicked) return;
+                clicked = true;
+                nameEl.classList.add('show');
+                setTimeout(function(){ greetEl.classList.add('show'); }, 900);
+            });
+
+            btn.addEventListener('keyup', function(e){
+                if(e.key === 'Enter' || e.key === ' '){
+                    btn.click();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
